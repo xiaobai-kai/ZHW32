@@ -1,0 +1,153 @@
+
+/**************************************************************************************************************************************/
+按键高低电平检测：
+代码优点：简单
+代码缺点：代码在运行时会卡死在while中
+
+//按键检测
+void KEY_Check(void)
+ {
+
+      if(KEY1==1) 
+      {
+          HAL_Delay(50);
+          if(KEY1==1)
+          {
+            
+            while（KEY1）；
+         }
+      }
+   else if(KEY2==1) 
+      {
+          HAL_Delay(10);
+          if(KEY2==1)
+          {
+
+             while（KEY2）；
+          }  
+      }
+   else  if(KEY3==1)  
+      {
+          HAL_Delay(10);
+          if(KEY3==1)
+          {
+             
+             while（KEY3）；
+          }
+      }
+   else    if(KEY4==1) 
+      {
+          HAL_Delay(10);
+          if(KEY4==1)
+          {
+             
+            while（KEY4）；
+          }
+      }
+   else   if(KEY5==1) 
+      {
+          HAL_Delay(10);
+          if(KEY5==1)
+          {
+             
+            while（KEY5）；
+          }
+      }
+ 
+ }
+
+//主函数
+int main(void)
+{
+   KEY_Check()；
+
+}
+/***************************************************************************************************************************************/
+
+
+按键边沿检测
+代码优点：代码繁琐
+代码缺点：不会卡死
+
+
+char KEYON=0;
+void KEY_Check(void)
+ {
+
+      if(KEY1==1) 
+      {
+          HAL_Delay(50);
+          if(KEY1==1)
+          {
+             if(KEY1==KEYON)
+		{
+
+			KEYON=0;
+		}
+           
+         }
+      }
+   else if(KEY2==1) 
+      {
+          HAL_Delay(10);
+          if(KEY2==1)
+          {
+ 		if(KEY2==KEYON)
+		{
+
+			KEYON=0;
+		}
+          }  
+      }
+   else  if(KEY3==1)  
+      {
+          HAL_Delay(10);
+          if(KEY1==KEYON)
+          {
+             
+             if(KEY3==KEYON)
+		{
+
+			KEYON=0;
+		}
+          }
+      }
+   else    if(KEY4==1) 
+      {
+          HAL_Delay(10);
+          if(KEY4==1)
+          {
+            if(KEY4==KEYON)
+		{
+
+			KEYON=0;
+		}
+          }
+      }
+   else   if(KEY5==1) 
+      {
+          HAL_Delay(10);
+          if(KEY5==1)
+          {
+             
+            if(KEY5==KEYON)
+		{
+
+			KEYON=0;
+		}
+          }
+      }
+   else{	//无按键按下时候
+           KEYON=1;
+       }
+ }
+
+//主函数
+int main(void)
+{
+   KEY_Check()；
+
+}
+
+
+
